@@ -1,4 +1,3 @@
-version: "3.9"
 services:
   db:
     image: mysql:8
@@ -20,6 +19,7 @@ services:
       start_period: 10s
     networks:
       - appnet
+
   backend:
     build: ./backend
     ports:
@@ -31,10 +31,9 @@ services:
       - NODE_ENV=development
     networks:
       - appnet
+
   frontend:
-    image: nginx:alpine
-    volumes:
-      - ./frontend:/usr/share/nginx/html:ro
+    build: ./frontend
     ports:
       - "8080:80"
     depends_on:
